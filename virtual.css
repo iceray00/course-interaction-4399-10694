@@ -408,7 +408,7 @@
 }
 
 .card-details .hint-view {
-  margin-left: 6px;
+  margin-left: 0;
   padding: 0 2px;
   font-size: 12px;
   line-height: inherit;
@@ -1850,31 +1850,9 @@
   right: -6px;
 }
 
-.hint-view-question {
-  padding: 10px 12px;
-  background: #f7f8fa;
-  border-radius: 2px;
-}
-
-.hint-view-question span {
-  color: var(--sub);
-  font-size: 12px;
-}
-
-.hint-view-question p {
-  margin: 4px 0 0;
-  color: var(--text);
-  line-height: 1.7;
-}
-
 .confirm-dialog .hint-view-text {
-  margin-top: 14px;
-  padding: 12px;
   color: var(--text);
   line-height: 1.8;
-  background: #f7faff;
-  border: 1px solid #bedaff;
-  border-radius: 3px;
 }
 
 @media (max-width: 1366px) {

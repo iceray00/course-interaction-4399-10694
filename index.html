@@ -264,7 +264,7 @@
                 <span class="inline-status" id="hintStatus"></span>
               </div>
               <div class="hint-candidate" id="hintCandidate" hidden>
-                <div class="candidate-head"><span>候选点拨</span><em>请核对后采用</em></div>
+                <div class="candidate-head"><span>候选点拨</span></div>
                 <p id="candidateText"></p>
                 <div class="candidate-actions">
                   <button class="primary" type="button" id="adoptHint">采用</button>
@@ -272,7 +272,6 @@
                 </div>
               </div>
               <div class="error-text" id="hintError"></div>
-              <small>仅用于当前课程交互，不修改题库中的内容。</small>
             </div>
           </div>
 
@@ -426,10 +425,11 @@
                 <div class="hint-tools">
                   <button class="primary ai-button" type="button" id="vhGenerateHint"><svg><use href="#i-spark"/></svg>AI 生成</button>
                   <button class="text-button" type="button" id="vhClearHint">清空</button>
+                  <button class="text-button" type="button" id="vhUndoHint" hidden>撤销</button>
                   <span class="inline-status" id="vhHintStatus"></span>
                 </div>
                 <div class="hint-candidate" id="vhHintCandidate" hidden>
-                  <div class="candidate-head"><span>候选点拨</span><em>请核对后采用</em></div>
+                  <div class="candidate-head"><span>候选点拨</span></div>
                   <p id="vhCandidateText"></p>
                   <div class="candidate-actions">
                     <button class="primary" type="button" id="vhAdoptHint">采用</button>
@@ -505,7 +505,6 @@
         <h3 id="hintViewTitle">思路点拨</h3>
         <button class="dialog-close" data-close="hintViewMask" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
       </header>
-      <div class="hint-view-question"><span id="hintViewMeta"></span><p id="hintViewQuestion"></p></div>
       <p class="hint-view-text" id="hintViewText"></p>
       <footer>
         <button class="primary" data-close="hintViewMask" id="hintViewClose">关闭</button>

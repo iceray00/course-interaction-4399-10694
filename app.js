@@ -210,7 +210,7 @@
         <div><span>LLM题目ID</span>${esc(record.llmId || '—')}</div>
         <div><span>需要加练</span>${record.practice ? '是' : '否'}</div>
         <div><span>自动加错题本</span>${record.wrongbook ? '是' : '否'}</div>
-        <div><span>思路点拨</span><em class="${missingHint ? 'missing-value' : ''}">${hasHint ? '是' : '否'}</em>${hasHint ? `<button class="text-button hint-view" type="button" data-view-hint="${esc(record.uid)}">查看</button>` : ''}</div>
+        <div><span>思路点拨</span>${hasHint ? `<button class="text-button hint-view" type="button" data-view-hint="${esc(record.uid)}">查看</button>` : `<em class="${missingHint ? 'missing-value' : ''}">—</em>`}</div>
       ` : `
         <div><span>自动加错题本</span>${record.wrongbook ? '是' : '否'}</div>
         <div><span>统计正确率</span>${record.explanation ? '是' : '否'}</div>
@@ -484,7 +484,7 @@
   function generateCandidate() {
     if (!draft) return;
     const question = questionFor(draft.qid);
-    $('hintStatus').textContent = '正在生成候选…';
+    $('hintStatus').textContent = '正在生成…';
     $('generateHint').disabled = true;
     setTimeout(() => {
       $('generateHint').disabled = false;
@@ -495,7 +495,7 @@
       $('hintCandidate').hidden = false;
       $('hintError').textContent = '';
       $('hintInput').classList.remove('invalid');
-      $('hintStatus').textContent = '候选已生成，请核对后采用。';
+      $('hintStatus').textContent = '';
     }, 900);
   }
 
@@ -509,7 +509,7 @@
     $('undoHint').hidden = false;
     $('hintError').textContent = '';
     $('hintInput').classList.remove('invalid');
-    $('hintStatus').textContent = '已采用，可继续手动修改。';
+    $('hintStatus').textContent = '';
     updateHintState();
     $('hintInput').focus();
   }
@@ -538,10 +538,19 @@
   let vhDraft = { wrongbook: false, hint: '' };
   let vhCandidate = null;
   let vhGenerateTimer = null;
+  let vhUndoStack = [];
+
+  function setVHHint(value) {
+    $('vhHint').value = value;
+    $('vhHintCount').textContent = `${countChars(value)}/80 字`;
+    $('vhUndoHint').hidden = vhUndoStack.length === 0;
+  }
 
   function resetVHCandidate() {
     clearTimeout(vhGenerateTimer);
     vhCandidate = null;
+    vhUndoStack = [];
+    $('vhUndoHint').hidden = true;
     $('vhGenerateHint').disabled = false;
     $('vhHintCandidate').hidden = true;
     $('vhCandidateText').textContent = '';
@@ -549,7 +558,7 @@
   }
 
   function generateVHCandidate() {
-    $('vhHintStatus').textContent = '正在生成候选…';
+    $('vhHintStatus').textContent = '正在生成…';
     $('vhGenerateHint').disabled = true;
     clearTimeout(vhGenerateTimer);
     vhGenerateTimer = setTimeout(() => {
@@ -560,27 +569,25 @@
       $('vhHintCandidate').hidden = false;
       $('vhHintError').textContent = '';
       $('vhHint').classList.remove('invalid');
-      $('vhHintStatus').textContent = '候选已生成，请核对后采用。';
+      $('vhHintStatus').textContent = '';
     }, 900);
   }
 
   function adoptVHCandidate() {
     if (!vhCandidate) return;
-    $('vhHint').value = vhCandidate.text;
-    $('vhHintCount').textContent = `${countChars($('vhHint').value)}/80 字`;
+    vhUndoStack.push($('vhHint').value);
+    setVHHint(vhCandidate.text);
     vhCandidate = null;
     $('vhHintCandidate').hidden = true;
     $('vhHintError').textContent = '';
     $('vhHint').classList.remove('invalid');
-    $('vhHintStatus').textContent = '已采用，可继续手动修改。';
+    $('vhHintStatus').textContent = '';
     $('vhHint').focus();
   }
 
   function openHintView(uid) {
     const record = findRecord(uid);
     if (!record || !record.hint.trim()) return;
-    $('hintViewMeta').textContent = `第 ${record.number} 条 · ${record.kind} · ${secondsToClock(record.time)}`;
-    $('hintViewQuestion').textContent = record.text;
     $('hintViewText').textContent = record.hint.trim();
     setModal('hintViewMask', true);
     $('hintViewClose').focus();
@@ -895,7 +902,7 @@
     $('discardHint').onclick = () => {
       candidate = null;
       $('hintCandidate').hidden = true;
-      $('hintStatus').textContent = '已保留当前输入。';
+      $('hintStatus').textContent = '';
     };
     $('viewFullQuestion').onclick = openFullQuestion;
     $('saveQuestion').onclick = saveEditor;
@@ -920,15 +927,19 @@
     };
     $('vhGenerateHint').onclick = generateVHCandidate;
     $('vhClearHint').onclick = () => {
-      $('vhHint').value = '';
-      $('vhHintCount').textContent = '0/80 字';
+      vhUndoStack.push($('vhHint').value);
+      setVHHint('');
       $('vhHintStatus').textContent = '';
+    };
+    $('vhUndoHint').onclick = () => {
+      if (!vhUndoStack.length) return;
+      setVHHint(vhUndoStack.pop() || '');
     };
     $('vhAdoptHint').onclick = adoptVHCandidate;
     $('vhDiscardHint').onclick = () => {
       vhCandidate = null;
       $('vhHintCandidate').hidden = true;
-      $('vhHintStatus').textContent = '已保留当前输入。';
+      $('vhHintStatus').textContent = '';
     };
     $('vhNext').onclick = nextVHStep;
     $('vhCancel').onclick = requestCloseVH;
