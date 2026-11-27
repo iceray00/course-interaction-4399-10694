@@ -1,0 +1,122 @@
+.ex-title {
+  margin: 4px 0 20px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.ex-figure-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 24px 0 16px;
+  color: var(--muted);
+}
+
+.ex-notice {
+  display: inline-flex;
+  margin: 0 0 16px;
+}
+
+.ex-table {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-collapse: collapse;
+}
+
+.ex-table th,
+.ex-table td {
+  padding: 0 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.ex-table th {
+  height: 40px;
+  color: var(--text);
+  font-weight: 500;
+  background: var(--fill);
+}
+
+.ex-table td {
+  height: 64px;
+}
+
+.ex-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.ex-drag-col {
+  width: 40px;
+}
+
+.ex-op-col {
+  width: 330px;
+}
+
+.ex-no-col,
+.ex-type-col {
+  width: 80px;
+}
+
+.ex-id-col,
+.ex-hint-col {
+  width: 100px;
+}
+
+.ex-drag {
+  color: var(--sub);
+  letter-spacing: 1px;
+  cursor: grab;
+  background: transparent;
+}
+
+.ex-ops {
+  display: flex;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+.ex-table .missing-value {
+  color: var(--sub);
+  font-style: normal;
+}
+
+#exForm {
+  width: min(760px, calc(100% - 110px));
+  margin-left: 88px;
+}
+
+.ex-close svg {
+  width: 26px;
+  height: 26px;
+}
+
+.ex-upload {
+  width: 280px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text);
+  background: var(--fill);
+  border: 1px dashed #c9cdd4;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.ex-upload i {
+  font-size: 22px;
+  font-style: normal;
+  line-height: 1;
+}
+
+.ex-upload b {
+  font-weight: 500;
+}
+
+.ex-upload span {
+  color: var(--sub);
+  font-size: 12px;
+}

@@ -311,7 +311,17 @@ input[type="checkbox"] {
   border-bottom: 1px solid var(--line);
 }
 
-.tabbar span {
+.tabbar {
+  gap: 6px;
+}
+
+.tabbar a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.tabbar span,
+.tabbar a {
   height: 24px;
   padding: 2px 8px;
   font-size: 12px;

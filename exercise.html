@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>高途智学 · 课程管理平台</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="virtual.css">
+  <link rel="stylesheet" href="exercise.css">
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/></symbol>
+      <symbol id="i-org" viewBox="0 0 24 24"><path d="M4 4h16M5 9h5m4 0h5M5 14h5m4 0h5M7 4v16m10-16v16M4 20h16"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M3 22v-3a9 9 0 0 1 18 0v3"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 21V4M12 5C8 2 3 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1Z"/></symbol>
+      <symbol id="i-books" viewBox="0 0 24 24"><rect x="3" y="3" width="4" height="18" rx="1"/><rect x="8" y="3" width="4" height="18" rx="1"/><path d="m14 4 4-1 4 17-4 1z"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h8l11 11-8 8L3 11Z"/><circle cx="7" cy="7" r="1"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="m7 2 5 5 5-5"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="17" rx="2"/><path d="m3 6 4-4h10l4 4M8 10v2a4 4 0 0 0 8 0v-2"/></symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M8 12h1m3 0h5M8 17h1m3 0h5"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-lang" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3M5 5c0 6 3 9 8 11M12 5c-1 6-4 9-9 11M13 21l4-11 5 11M15 17h5"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="m9 2 6 0 1 3 3 1 3 5-2 2 0 4-5 4-3-1-3 1-5-4 0-4-2-2 3-5 3-1Z"/><circle cx="12" cy="12" r="4"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 9h18M7 2v5m10-5v5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M4 9a9 9 0 1 1-1 7M4 3v6h6"/></symbol>
+      <symbol id="i-forward" viewBox="0 0 24 24"><path d="M20 9a9 9 0 1 0 1 7M20 3v6h-6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L20 8l-4-4Z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 5h18M8 5V2h8v3M5 5v17h14V5M10 9v9M14 9v9"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v7M12 7h.01"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand"><img src="logo.png" alt=""><span>高途智学 课程管理平台</span></div>
+    <div class="top-actions">
+      <button aria-label="语言" data-demo="语言设置"><svg><use href="#i-lang"/></svg></button>
+      <button aria-label="主题" data-demo="主题设置"><svg><use href="#i-sun"/></svg></button>
+      <button id="fullscreen" aria-label="全屏"><svg><use href="#i-full"/></svg></button>
+      <button aria-label="设置" data-demo="全局设置"><svg><use href="#i-gear"/></svg></button>
+      <button aria-label="日历" data-demo="教学日历"><svg><use href="#i-calendar"/></svg></button>
+      <button class="avatar" aria-label="个人中心" data-demo="个人中心"><svg><use href="#i-user"/></svg></button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="nav">
+      <button class="nav-item" data-nav="系统管理"><svg><use href="#i-grid"/></svg><span>系统管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item" data-nav="机构管理"><svg><use href="#i-org"/></svg><span>机构管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item" data-nav="学员管理"><svg><use href="#i-user"/></svg><span>学员管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item open" data-nav="课程管理"><svg><use href="#i-book"/></svg><span>课程管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <div class="subnav">
+        <button class="selected">课程包管理</button>
+        <button data-nav="全部课程">全部课程</button>
+        <button data-nav="课程大纲">课程大纲</button>
+        <button data-nav="排课模板">排课模板</button>
+        <button data-nav="课程兑换码">课程兑换码</button>
+        <button data-nav="AI助手管理">AI助手管理</button>
+        <button data-nav="语音克隆库">语音克隆库</button>
+        <button data-nav="视频素材库">视频素材库</button>
+      </div>
+      <button class="nav-item" data-nav="题库管理"><svg><use href="#i-books"/></svg><span>题库管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item" data-nav="运营管理"><svg><use href="#i-tag"/></svg><span>运营管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item" data-nav="直播管理"><svg><use href="#i-tv"/></svg><span>直播管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item" data-nav="商品管理"><svg><use href="#i-bag"/></svg><span>商品管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item" data-nav="订单管理"><svg><use href="#i-clip"/></svg><span>订单管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+    </nav>
+    <button class="sidebar-collapse" aria-label="收起导航" data-demo="收起导航">‹</button>
+  </aside>
+
+  <div class="tabbar"><a href="index.html">视频课程</a><a class="active" href="exercise.html">习题课</a></div>
+
+  <main class="workspace">
+    <div class="breadcrumb">
+      <svg class="breadcrumb-mark"><use href="#i-books"/></svg>
+      <span>课程管理</span><i>/</i><span>课程包详情</span><i>/</i><span>课程目录</span><i>/</i><b>习题课</b>
+    </div>
+
+    <nav class="section-tabs" aria-label="课程设置">
+      <button data-demo="基础信息">基础信息</button>
+      <button data-demo="AI助手">AI助手</button>
+      <button class="on">课程目录</button>
+      <button data-demo="学员目录">学员目录</button>
+      <button data-demo="数据分析">数据分析</button>
+    </nav>
+
+    <section class="course-panel ex-panel">
+      <h2 class="ex-title">创建习题课</h2>
+
+      <div class="steps" aria-label="习题课创建步骤">
+        <div class="step done"><span class="step-dot">✓</span><span>基础信息</span></div>
+        <div class="step-line blue"></div>
+        <div class="step current"><span class="step-dot">2</span><span>题目配置</span></div>
+      </div>
+
+      <div class="ex-figure-row">
+        <label class="required">是否配图</label>
+        <div class="radio-row">
+          <label><input type="radio" name="exFigure" value="no" checked>不配图</label>
+          <label><input type="radio" name="exFigure" value="yes">配图</label>
+        </div>
+      </div>
+      <div class="notice warning-notice ex-notice"><svg><use href="#i-info"/></svg><span>所有题目都配图后才能在APP显示</span></div>
+
+      <table class="ex-table">
+        <thead>
+          <tr><th class="ex-drag-col"></th><th class="ex-op-col">操作</th><th class="ex-no-col">序号</th><th class="ex-id-col">题目ID</th><th>题目内容</th><th class="ex-type-col">题型</th><th class="ex-hint-col">思路点拨</th></tr>
+        </thead>
+        <tbody id="exRows"></tbody>
+      </table>
+      <div class="table-empty" id="exEmpty" hidden><span>暂无数据</span></div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <button class="primary" id="exAdd">添加题目</button>
+    <div class="spacer"></div>
+    <button class="default" data-demo="上一步">上一步</button>
+    <button class="primary" data-demo="保存">保存</button>
+  </footer>
+
+  <div class="modal-mask" id="exMask" hidden>
+    <section class="editor-drawer ex-drawer" role="dialog" aria-modal="true" aria-labelledby="exDrawerTitle">
+      <header class="dialog-header editor-header">
+        <h2 id="exDrawerTitle">编辑题目配置</h2>
+        <button class="dialog-close ex-close" id="exClose" aria-label="关闭"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg></button>
+      </header>
+      <div class="editor-scroll" id="exScroll">
+        <form id="exForm" novalidate>
+          <div class="form-row">
+            <label class="required">题目显示</label>
+            <div class="row-content">
+              <div class="question-preview" id="exQuestion"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>题目配图在列表配图</label>
+            <div class="row-content">
+              <button class="ex-upload" type="button" data-demo="上传配图">
+                <i>+</i>
+                <b>点击/拖拽/粘贴文件到此处上传</b>
+                <span>图片大小：200K以下</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-row hint-form-row" id="exHintSection">
+            <label class="required" for="exHint">思路点拨</label>
+            <div class="row-content">
+              <div class="hint-editor">
+                <textarea id="exHint" maxlength="80" placeholder="提示从哪里入手、怎么判断和如何核对，可手动填写或修改 AI 结果。"></textarea>
+                <div class="hint-editor-foot hint-foot-end">
+                  <span class="char-count" id="exHintCount">0/80 字</span>
+                </div>
+              </div>
+              <div class="hint-tools">
+                <button class="primary ai-button" type="button" id="exGenerate"><svg><use href="#i-spark"/></svg>AI 生成</button>
+                <button class="text-button" type="button" id="exClear">清空</button>
+                <button class="text-button" type="button" id="exUndo" hidden>撤销</button>
+                <span class="inline-status" id="exHintStatus"></span>
+              </div>
+              <div class="hint-candidate" id="exCandidate" hidden>
+                <div class="candidate-head"><span>候选点拨</span></div>
+                <p id="exCandidateText"></p>
+                <div class="candidate-actions">
+                  <button class="primary" type="button" id="exAdopt">采用</button>
+                  <button class="default" type="button" id="exDiscard">暂不采用</button>
+                </div>
+              </div>
+              <div class="error-text" id="exHintError"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="required">是否需要作答过程</label>
+            <div class="row-content radio-row">
+              <label><input type="radio" name="exProcess" value="no" checked>不需要上传作答过程</label>
+              <label><input type="radio" name="exProcess" value="yes">需要上传作答过程</label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="required">讲解入口</label>
+            <div class="row-content">
+              <div class="radio-row">
+                <label><input type="radio" name="exExplanation" value="yes" checked>展示</label>
+                <label><input type="radio" name="exExplanation" value="no">不展示</label>
+              </div>
+              <div class="notice warning-notice"><svg><use href="#i-info"/></svg><span>如果讲解没有在LLM平台缓存,则也不会展示讲解入口</span></div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <footer class="editor-footer">
+        <span>1 / 1</span>
+        <div class="spacer"></div>
+        <button class="primary" type="button" id="exSave">保存</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal-mask" id="hintViewMask" hidden>
+    <section class="confirm-dialog hint-view-dialog" role="dialog" aria-modal="true" aria-labelledby="hintViewTitle">
+      <header class="hint-view-head">
+        <h3 id="hintViewTitle">思路点拨</h3>
+        <button class="dialog-close" data-close="hintViewMask" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <p class="hint-view-text" id="hintViewText"></p>
+      <footer>
+        <button class="primary" data-close="hintViewMask" id="hintViewClose">关闭</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="exercise.js"></script>
+</body>
+</html>
