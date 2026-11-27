@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>高途智学 · 课程管理平台</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="shell.css">
+  <link rel="stylesheet" href="virtual.css">
+</head>
+<body>
+  <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/></symbol>
+      <symbol id="i-org" viewBox="0 0 24 24"><path d="M4 4h16M5 9h5m4 0h5M5 14h5m4 0h5M7 4v16m10-16v16M4 20h16"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M3 22v-3a9 9 0 0 1 18 0v3"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 21V4M12 5C8 2 3 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1Z"/></symbol>
+      <symbol id="i-books" viewBox="0 0 24 24"><rect x="3" y="3" width="4" height="18" rx="1"/><rect x="8" y="3" width="4" height="18" rx="1"/><path d="m14 4 4-1 4 17-4 1z"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h8l11 11-8 8L3 11Z"/><circle cx="7" cy="7" r="1"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="m7 2 5 5 5-5"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="17" rx="2"/><path d="m3 6 4-4h10l4 4M8 10v2a4 4 0 0 0 8 0v-2"/></symbol>
+      <symbol id="i-clip" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="18" rx="2"/><rect x="9" y="2" width="6" height="5" rx="1"/><path d="M8 12h1m3 0h5M8 17h1m3 0h5"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-lang" viewBox="0 0 24 24"><path d="M2 5h12M8 2v3M5 5c0 6 3 9 8 11M12 5c-1 6-4 9-9 11M13 21l4-11 5 11M15 17h5"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+      <symbol id="i-full" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="m9 2 6 0 1 3 3 1 3 5-2 2 0 4-5 4-3-1-3 1-5-4 0-4-2-2 3-5 3-1Z"/><circle cx="12" cy="12" r="4"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 9h18M7 2v5m10-5v5"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 4 12 8-12 8Z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+      <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M4 9a9 9 0 1 1-1 7M4 3v6h6"/></symbol>
+      <symbol id="i-forward" viewBox="0 0 24 24"><path d="M20 9a9 9 0 1 0 1 7M20 3v6h-6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L20 8l-4-4Z"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 5h18M8 5V2h8v3M5 5v17h14V5M10 9v9M14 9v9"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v7M12 7h.01"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8Z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand"><img src="logo.png" alt=""><span>高途智学 课程管理平台</span></div>
+    <div class="top-actions">
+      <button aria-label="语言" data-demo="语言设置"><svg><use href="#i-lang"/></svg></button>
+      <button aria-label="主题" data-demo="主题设置"><svg><use href="#i-sun"/></svg></button>
+      <button id="fullscreen" aria-label="全屏"><svg><use href="#i-full"/></svg></button>
+      <button aria-label="设置" data-demo="全局设置"><svg><use href="#i-gear"/></svg></button>
+      <button aria-label="日历" data-demo="教学日历"><svg><use href="#i-calendar"/></svg></button>
+      <button class="avatar" aria-label="个人中心" data-demo="个人中心"><svg><use href="#i-user"/></svg></button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <nav class="nav">
+      <button class="nav-item" data-nav="系统管理"><svg><use href="#i-grid"/></svg><span>系统管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item" data-nav="机构管理"><svg><use href="#i-org"/></svg><span>机构管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item" data-nav="学员管理"><svg><use href="#i-user"/></svg><span>学员管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item open" data-nav="课程管理"><svg><use href="#i-book"/></svg><span>课程管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <div class="subnav">
+        <button class="selected">课程包管理</button>
+        <button data-nav="全部课程">全部课程</button>
+        <button data-nav="课程大纲">课程大纲</button>
+        <button data-nav="排课模板">排课模板</button>
+        <button data-nav="课程兑换码">课程兑换码</button>
+        <button data-nav="AI助手管理">AI助手管理</button>
+        <button data-nav="语音克隆库">语音克隆库</button>
+        <button data-nav="视频素材库">视频素材库</button>
+      </div>
+      <button class="nav-item" data-nav="题库管理"><svg><use href="#i-books"/></svg><span>题库管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item" data-nav="运营管理"><svg><use href="#i-tag"/></svg><span>运营管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item" data-nav="直播管理"><svg><use href="#i-tv"/></svg><span>直播管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item" data-nav="商品管理"><svg><use href="#i-bag"/></svg><span>商品管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+      <button class="nav-item" data-nav="订单管理"><svg><use href="#i-clip"/></svg><span>订单管理</span><svg class="chev"><use href="#i-chev"/></svg></button>
+    </nav>
+    <button class="sidebar-collapse" aria-label="收起导航" data-demo="收起导航">‹</button>
+  </aside>
+
+  <div class="tabbar"><span class="active">视频课程</span></div>
+
+  <main class="workspace">
+    <div class="breadcrumb">
+      <svg class="breadcrumb-mark"><use href="#i-grid"/></svg>
+      <span>课程管理</span><i>/</i><span>课程包详情</span><i>/</i><span>课程目录</span><i>/</i><b>视频课程</b>
+    </div>
+
+    <nav class="section-tabs" aria-label="课程设置">
+      <button data-demo="基础信息">基础信息</button>
+      <button class="on">课程目录</button>
+    </nav>
+
+    <section class="course-panel">
+      <div class="course-heading">
+        <strong>编辑课程</strong>
+        <span class="type-tag">虚拟人交互</span>
+        <span class="course-title">单项式的认识（10694）</span>
+      </div>
+
+      <div class="steps" aria-label="课程编辑步骤">
+        <div class="step done"><span class="step-dot">✓</span><span>视频信息</span></div>
+        <div class="step-line blue"></div>
+        <div class="step done"><span class="step-dot">✓</span><span>视频切片</span></div>
+        <div class="step-line blue"></div>
+        <div class="step current"><span class="step-dot">3</span><span>课程交互</span></div>
+        <div class="step-line"></div>
+        <div class="step"><span class="step-dot">4</span><span>课后练习</span></div>
+      </div>
+
+      <div class="studio">
+        <div class="studio-left">
+          <div class="video-stage" id="videoStage">
+            <img class="video-poster" src="lesson-poster-new.png" alt="单项式的认识课程视频画面">
+            <button class="video-play" id="stagePlay" aria-label="播放课程视频"><svg><use href="#i-play"/></svg></button>
+            <div class="video-timecode" id="videoTimecode">00:00.000</div>
+          </div>
+          <div class="timeline">
+            <input id="timeline" type="range" min="0" max="1050" value="0" step="0.033" aria-label="课程时间轴">
+            <div id="markers" class="markers"></div>
+          </div>
+          <div class="player-controls">
+            <button class="icon-button" id="play" aria-label="播放"><svg><use href="#i-play"/></svg></button>
+            <span class="playtime" id="playtime">00:00.000 / 17:30.000</span>
+            <button class="icon-button" id="rewind" aria-label="后退十秒"><svg><use href="#i-rewind"/></svg></button>
+            <button class="icon-button" id="forward" aria-label="前进十秒"><svg><use href="#i-forward"/></svg></button>
+            <div class="spacer"></div>
+            <button class="primary compact" id="addVH"><svg><use href="#i-plus"/></svg>虚拟人交互</button>
+            <button class="primary compact" id="addQuestion"><svg><use href="#i-plus"/></svg>题目</button>
+            <button class="default compact more-button" id="moreButton">更多<svg><use href="#i-chev"/></svg></button>
+            <div class="more-menu" id="moreMenu" hidden>
+              <button data-demo="互动游戏"><svg><use href="#i-plus"/></svg>互动游戏</button>
+              <button data-demo="nobook 实验"><svg><use href="#i-plus"/></svg>nobook 实验</button>
+              <button data-demo="随堂检测"><svg><use href="#i-plus"/></svg>随堂检测</button>
+            </div>
+            <button class="icon-button settings" aria-label="播放器设置" data-demo="播放器设置"><svg><use href="#i-settings"/></svg></button>
+          </div>
+
+          <section class="transcript">
+            <div class="transcript-heading">
+              <b>逐字稿</b>
+              <span>点击选中逐字稿内的字词，可以快速定位到视频对应位置（字/词结束时刻）</span>
+            </div>
+            <label class="search-field">
+              <svg><use href="#i-search"/></svg>
+              <input id="transcriptSearch" placeholder="关键词">
+            </label>
+            <div class="transcript-empty" id="transcriptEmpty">暂无逐字稿</div>
+          </section>
+        </div>
+
+        <aside class="interaction-panel">
+          <div class="interaction-summary" id="interactionSummary">
+            <button class="summary-toggle" id="summaryToggle"><span>单项式的认识</span><em>（<b id="groupCount">0</b>个交互）</em><svg><use href="#i-chev"/></svg></button>
+          </div>
+          <div class="interaction-cards" id="cards"></div>
+          <div class="interaction-empty" id="interactionEmpty" hidden>
+            <svg><use href="#i-info"/></svg>
+            <span>请在左侧选择合适视频位置后添加交互</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    <button class="primary" id="coursePreview">视频课预览</button>
+    <div class="spacer"></div>
+    <button class="default" data-demo="上一步">上一步</button>
+    <button class="primary" id="nextStep">下一步</button>
+  </footer>
+
+  <div class="modal-mask" id="pickerMask" hidden>
+    <section class="picker-dialog" role="dialog" aria-modal="true" aria-labelledby="pickerTitle">
+      <header class="dialog-header">
+        <h2 id="pickerTitle">添加富文本题目</h2>
+        <button class="dialog-close" data-close="pickerMask" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <div class="picker-body">
+        <div class="picker-filters">
+          <label class="filter-field"><span>题目内容</span><input class="field" id="searchText" placeholder="请输入题目内容"></label>
+          <label class="filter-field"><span>机构名称</span><select class="field" id="searchOrg"><option>1</option><option>高途智学</option></select></label>
+          <button class="primary filter-action" id="searchQuestions"><svg><use href="#i-search"/></svg>查询</button>
+          <label class="filter-field"><span>题目ID</span><input class="field" id="searchId" placeholder="多个id请用英文逗号隔开"></label>
+          <label class="filter-field"><span>题目类型</span><select class="field" id="searchType"><option>全部</option><option>单选</option><option>多选</option></select></label>
+          <button class="default filter-action" id="resetSearch"><svg><use href="#i-rewind"/></svg>重置</button>
+        </div>
+        <div class="picker-actions">
+          <button class="primary" id="addSelected" disabled><svg><use href="#i-plus"/></svg>添加已选题目</button>
+          <button class="primary" id="createRichText"><svg><use href="#i-plus"/></svg>录入新富文本题目</button>
+        </div>
+        <div class="table-wrap">
+          <table class="question-table">
+            <thead><tr><th class="radio-col"></th><th>题目ID</th><th>题目内容</th><th>原始题干</th><th>题目类型</th><th>创建时间</th><th>创建人</th></tr></thead>
+            <tbody id="questionRows"></tbody>
+          </table>
+          <div class="table-empty" id="questionEmpty" hidden><span>暂无数据</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-mask" id="editorMask" hidden>
+    <section class="editor-drawer" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+      <header class="dialog-header editor-header">
+        <h2 id="editorTitle">添加富文本题目交互</h2>
+        <button class="dialog-close" id="closeEditor" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <div class="editor-scroll" id="editorScroll">
+        <form id="interactionForm" novalidate>
+          <div class="form-row">
+            <label class="required">富文本题目ID</label>
+            <div class="row-content">
+              <div class="input-with-action">
+                <input class="field" id="questionId" placeholder="选择题目自动带入富文本题目ID" readonly>
+                <button class="primary" type="button" id="chooseQuestion">选择题目</button>
+              </div>
+              <small id="questionStatus">本题暂无讲解</small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="required">题目显示</label>
+            <div class="row-content">
+              <div class="question-preview" id="questionPreview">请选择题目</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="required">弹出时间</label>
+            <div class="row-content">
+              <div class="time-row">
+                <input class="field time-input" id="popupTime" value="05:31" placeholder="分:秒">
+                <select class="field frame-select" id="frameSelect" aria-label="帧"></select>
+                <span class="time-meta" id="frameMeta">30 fps（00:19:44:000）</span>
+              </div>
+              <div class="error-text" id="timeError"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="required">题型名称</label>
+            <div class="row-content">
+              <input class="field" id="typeName" value="单项式判断" maxlength="50" placeholder="请输入题型名称">
+              <div class="error-text" id="nameError"></div>
+            </div>
+          </div>
+
+          <div class="form-row hint-form-row" id="hintSection">
+            <label class="required" for="hintInput">思路点拨</label>
+            <div class="row-content">
+              <div class="hint-editor" id="hintEditor">
+                <textarea id="hintInput" maxlength="80" placeholder="提示从哪里入手、怎么判断和如何核对，可手动填写或修改 AI 结果。"></textarea>
+                <div class="hint-editor-foot hint-foot-end">
+                  <span class="char-count" id="hintCount">0/80 字</span>
+                </div>
+              </div>
+              <div class="hint-tools">
+                <button class="primary ai-button" type="button" id="generateHint"><svg><use href="#i-spark"/></svg>AI 生成</button>
+                <button class="text-button" type="button" id="clearHint">清空</button>
+                <button class="text-button" type="button" id="undoHint" hidden>撤销</button>
+                <span class="inline-status" id="hintStatus"></span>
+              </div>
+              <div class="hint-candidate" id="hintCandidate" hidden>
+                <div class="candidate-head"><span>候选点拨</span></div>
+                <p id="candidateText"></p>
+                <div class="candidate-actions">
+                  <button class="primary" type="button" id="adoptHint">采用</button>
+                  <button class="default" type="button" id="discardHint">暂不采用</button>
+                </div>
+              </div>
+              <div class="error-text" id="hintError"></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="required">是否需要作答过程</label>
+            <div class="row-content radio-row">
+              <label><input type="radio" name="answerProcess" value="no" checked>不需要上传作答过程</label>
+              <label><input type="radio" name="answerProcess" value="yes">需要上传作答过程</label>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label>衔接语-语音版</label>
+            <div class="row-content">
+              <input class="field" id="bridgeText" placeholder="请输入衔接语" maxlength="500">
+              <div class="audio-tools">
+                <button class="outline-button" type="button" data-demo="生成语音">生成语音</button>
+                <select class="field voice-model" aria-label="语音模型"><option>Qwen 3.1</option></select>
+                <label class="check-line"><input type="checkbox" checked>需要润色文案</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="required">讲解入口</label>
+            <div class="row-content">
+              <div class="radio-row">
+                <label><input type="radio" name="explanation" value="yes">展示</label>
+                <label><input type="radio" name="explanation" value="no" checked>不展示</label>
+              </div>
+              <div class="notice warning-notice"><svg><use href="#i-info"/></svg><span>如果讲解没有在LLM平台缓存,则也不会展示讲解入口</span></div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="required">需要加练</label>
+            <div class="row-content">
+              <label class="switch"><input type="checkbox" id="practiceSwitch"><span></span></label>
+            </div>
+          </div>
+
+          <div id="practiceExtra">
+            <div class="form-row">
+              <label class="required">加练轮次</label>
+              <div class="row-content">
+                <div class="radio-row">
+                  <label><input type="radio" name="practiceRounds" value="1" checked>1轮</label>
+                  <label><input type="radio" name="practiceRounds" value="2">2轮</label>
+                </div>
+                <small>题目答错才会加练，且只加练1轮</small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="required">第一轮加练题目ID</label>
+              <div class="row-content">
+                <div class="input-with-action">
+                  <input class="field" placeholder="选择题目自动带入加练题目ID" readonly>
+                  <button class="primary" type="button" data-demo="选择加练题目">选择题目</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="required">讲解入口</label>
+              <div class="row-content">
+                <div class="radio-row">
+                  <label class="muted-choice"><input type="radio" name="practiceExplanation" value="yes" disabled>展示</label>
+                  <label><input type="radio" name="practiceExplanation" value="no" checked>不展示</label>
+                </div>
+                <div class="notice warning-notice"><svg><use href="#i-info"/></svg><span>如果讲解没有在LLM平台缓存,则也不会展示讲解入口</span></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="required">是否需要作答过程</label>
+              <div class="row-content radio-row">
+                <label><input type="radio" name="practiceProcess" value="no" checked>不需要上传作答过程</label>
+                <label><input type="radio" name="practiceProcess" value="yes">需要上传作答过程</label>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <footer class="editor-footer">
+        <span>1 / 1</span>
+        <div class="spacer"></div>
+        <button class="primary" type="button" id="saveQuestion">保存</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal-mask" id="vhMask" hidden>
+    <section class="vh-dialog" role="dialog" aria-modal="true" aria-labelledby="vhTitle">
+      <header class="dialog-header vh-header">
+        <h2 id="vhTitle">创建虚拟人交互</h2>
+        <button class="dialog-close" id="closeVH" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <div class="vh-stepper">
+        <div class="vh-step active" data-step="1"><span>1</span><b>人物配置</b><i></i></div>
+        <div class="vh-step" data-step="2"><span>2</span><b>题目配置</b><i></i></div>
+        <div class="vh-step" data-step="3"><span>3</span><b>交互配置</b></div>
+      </div>
+      <div class="vh-content">
+        <section class="vh-pane" data-pane="1">
+          <div class="vh-row">
+            <label class="required">选择视频时间点</label>
+            <div class="row-content time-row">
+              <input class="field time-input" id="vhTime" value="00:00">
+              <select class="field frame-select" aria-label="帧"><option>00f</option><option>01f</option><option>02f</option></select>
+              <span class="time-meta">视频帧率：30fps</span>
+            </div>
+          </div>
+          <div class="vh-stage-layout">
+            <div class="vh-canvas">
+              <div class="vh-stage-heading">
+                <span class="required">人物范围框选</span>
+                <button class="default compact" type="button" data-demo="自动框选">自动框选</button>
+              </div>
+              <div class="vh-frame">
+                <img src="lesson-poster-new.png" alt="虚拟人人物框选预览">
+                <div class="person-box"><i></i><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <aside class="vh-side">
+              <h3>框选位置 <small>（视频宽960px，高540px）</small></h3>
+              <div class="coordinate-grid">
+                <label>X<input class="field" value="720"><em>px</em></label>
+                <label>Y<input class="field" value="0"><em>px</em></label>
+                <label>W<input class="field" value="240"><em>px</em></label>
+                <label>H<input class="field" value="178"><em>px</em></label>
+              </div>
+              <h3>框选结果预览</h3>
+              <div class="selection-preview"><img src="teacher-preview.png" alt="框选结果预览"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="vh-pane" data-pane="2" hidden>
+          <div class="vq">
+            <h3 class="vq-divider">题目配置</h3>
+            <div class="vq-grid">
+              <fieldset>
+                <legend class="required">创建类型</legend>
+                <div class="vq-radios">
+                  <label><input type="radio" name="vhCreateType" checked>单独创建</label>
+                  <label><input type="radio" name="vhCreateType">引用已有题目</label>
+                </div>
+              </fieldset>
+              <label class="config-field"><span class="required">题目类型</span><select class="field" id="vhQuestionType"><option>单选题</option><option>多选题</option><option>填空题</option></select></label>
+              <span></span>
+              <fieldset>
+                <legend class="required">有正确选项</legend>
+                <label class="switch"><input type="checkbox" id="vhHasAnswer" checked><span></span></label>
+              </fieldset>
+              <fieldset>
+                <legend class="required">加入课堂正确率统计</legend>
+                <label class="switch"><input type="checkbox" checked><span></span></label>
+              </fieldset>
+              <fieldset class="vq-mistake">
+                <legend class="required">答错后自动加入错题本</legend>
+                <label class="switch"><input type="checkbox" id="vhWrongBook"><span></span></label>
+                <small>单独创建的交互加入错题本后无答疑入口</small>
+              </fieldset>
+            </div>
+
+            <div class="vq-display">
+              <div class="vq-display-form">
+                <fieldset>
+                  <legend class="required">展示题干</legend>
+                  <label class="switch"><input type="checkbox"><span></span></label>
+                </fieldset>
+                <fieldset>
+                  <legend class="required">选项内容</legend>
+                  <div class="vq-radios">
+                    <label><input type="radio" name="vhOptionContent" value="both">标题+内容</label>
+                    <label><input type="radio" name="vhOptionContent" value="title" checked>仅标题</label>
+                    <label><input type="radio" name="vhOptionContent" value="content">仅内容</label>
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend class="required">选项样式</legend>
+                  <div class="vq-radios">
+                    <label><input type="radio" name="vhOptionStyle" value="1">单列</label>
+                    <label><input type="radio" name="vhOptionStyle" value="2">双列</label>
+                    <label><input type="radio" name="vhOptionStyle" value="multi" checked>多列</label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="vq-screen">
+                <img src="lesson-poster-new.png" alt="题目预览画面">
+                <div class="vq-answer-bar">
+                  <span class="vq-type-tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><b id="vhPreviewType">单选题</b></span>
+                  <div class="vq-answer-options" id="vhPreviewOptions"></div>
+                </div>
+              </div>
+            </div>
+
+            <section class="vq-card">
+              <header class="vq-card-head"><svg viewBox="0 0 24 24"><path d="M5 3h14v13l-5 5H5zM9 8h6M9 12h6M14 21v-5h5"/></svg>题目内容</header>
+              <div class="vq-card-body">
+                <div class="vq-label"><span class="required">题目</span><button class="text-button" type="button" data-demo="图片 OCR">输入图片进行OCR</button></div>
+                <div class="vq-rich">
+                  <div class="vq-toolbar" data-toolbar aria-hidden="true"></div>
+                  <textarea id="vhQuestionText" placeholder="请输入题目内容"></textarea>
+                </div>
+
+                <h3 class="vq-divider">编辑选项</h3>
+                <div id="vhOptions"></div>
+
+                <fieldset class="vq-answer-row" id="vhAnswerRow">
+                  <legend class="required">正确选项</legend>
+                  <div class="vq-radios" id="vhAnswerChoices"></div>
+                </fieldset>
+
+                <div class="vh-hint-block" id="vhHintBlock">
+                  <div class="vh-hint-copy">
+                    <span class="hint-required-dot" id="vhHintRequiredDot" hidden aria-label="错题本开启后必填">*</span><b>思路点拨</b>
+                  </div>
+                  <div class="vh-hint-main">
+                    <div class="hint-editor">
+                      <textarea id="vhHint" maxlength="80" placeholder="提示从哪里入手、怎么判断和如何核对，可手动填写或修改 AI 结果。"></textarea>
+                      <div class="hint-editor-foot vh-hint-foot">
+                        <span class="char-count" id="vhHintCount">0/80 字</span>
+                      </div>
+                    </div>
+                    <div class="hint-tools">
+                      <button class="primary ai-button" type="button" id="vhGenerateHint"><svg><use href="#i-spark"/></svg>AI 生成</button>
+                      <button class="text-button" type="button" id="vhClearHint">清空</button>
+                      <button class="text-button" type="button" id="vhUndoHint" hidden>撤销</button>
+                      <span class="inline-status" id="vhHintStatus"></span>
+                    </div>
+                    <div class="hint-candidate" id="vhHintCandidate" hidden>
+                      <div class="candidate-head"><span>候选点拨</span></div>
+                      <p id="vhCandidateText"></p>
+                      <div class="candidate-actions">
+                        <button class="primary" type="button" id="vhAdoptHint">采用</button>
+                        <button class="default" type="button" id="vhDiscardHint">暂不采用</button>
+                      </div>
+                    </div>
+                    <div class="error-text" id="vhHintError"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="vh-pane" data-pane="3" hidden>
+          <div class="vh-config-card interaction-config">
+            <h3>交互配置</h3>
+            <div class="form-row">
+              <label class="required">交互名称</label>
+              <div class="row-content"><input class="field" value="单项式-课堂练习"></div>
+            </div>
+            <div class="form-row">
+              <label>等待学生回答</label>
+              <div class="row-content"><label class="switch"><input type="checkbox" checked><span></span></label></div>
+            </div>
+            <div class="form-row">
+              <label>答后继续播放</label>
+              <div class="row-content"><label class="switch"><input type="checkbox" checked><span></span></label></div>
+            </div>
+            <div class="form-row">
+              <label>错题本</label>
+              <div class="row-content"><div class="mistake-book-note"><span class="status-dot"></span><b id="vhSummaryWrongbook">未开启</b><span>保存后可在课程交互列表中查看</span></div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <footer class="vh-footer">
+        <button class="primary" data-demo="效果预览">效果预览</button>
+        <div class="spacer"></div>
+        <button class="default" id="vhCancel">取消</button>
+        <button class="primary" id="vhNext">下一步</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal-mask" id="previewMask" hidden>
+    <section class="preview-dialog" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+      <header class="dialog-header preview-header">
+        <h2 id="previewTitle">视频课预览</h2>
+        <span class="preview-course-name">单项式的认识（10694）</span>
+        <div class="preview-version-switch" role="radiogroup" aria-label="版本">
+          <label><input type="radio" name="previewVersion" value="personalized">个性化版本</label>
+          <label><input type="radio" name="previewVersion" value="general" checked>通用版本</label>
+        </div>
+        <button class="dialog-close" data-close="previewMask" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <div class="preview-body" id="previewBody"></div>
+      <footer class="preview-footer" id="previewFooter" hidden><button class="default" data-close="previewMask">关闭</button><button class="primary" data-demo="重置交互数据">重置交互数据</button></footer>
+    </section>
+  </div>
+
+  <div class="modal-mask" id="hintViewMask" hidden>
+    <section class="confirm-dialog hint-view-dialog" role="dialog" aria-modal="true" aria-labelledby="hintViewTitle">
+      <header class="hint-view-head">
+        <h3 id="hintViewTitle">思路点拨</h3>
+        <button class="dialog-close" data-close="hintViewMask" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
+      </header>
+      <p class="hint-view-text" id="hintViewText"></p>
+      <footer>
+        <button class="primary" data-close="hintViewMask" id="hintViewClose">关闭</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="modal-mask" id="confirmMask" hidden>
+    <section class="confirm-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h3 id="confirmTitle">放弃本次编辑？</h3>
+      <p id="confirmText">未保存的内容将不会保留。</p>
+      <footer>
+        <button class="default" id="confirmNo">继续编辑</button>
+        <button class="primary" id="confirmYes">确认</button>
+      </footer>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

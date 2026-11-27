@@ -11,32 +11,63 @@
   }[char]));
   const copy = (value) => JSON.parse(JSON.stringify(value));
   const countChars = (value) => Array.from(String(value || '')).length;
-  const STORE_KEY = 'gt-exercise-hint-v1-4399-10694';
+  const STORE_KEY = 'gt-exercise-hint-v2-4399-10694';
 
   const questions = [
     {
-      id: '55674',
-      text: '下列各式中，属于单项式的是（ ）',
+      id: '27329',
+      llm: '82455',
+      text: '2 + 3 = ?',
       type: '单选',
-      candidate: '先观察项的数量和运算关系，再排除含加减号、分母含字母的式子，最后核对系数与字母部分。',
+      created: '2026-11-19 19:36',
+      creator: 'Theta dev自动化专用',
+      candidate: '先看清是把两个数合起来，再从较大的数接着往后数，最后再数一遍核对。',
     },
     {
-      id: '55675',
-      text: '单项式 -3a²b 的系数和次数分别是多少？',
+      id: '27319',
+      llm: '82446',
+      text: 'Choose the greeting.',
       type: '单选',
-      candidate: '先找数字因数确定系数，再数每个字母的指数并求和，最后核对负号是否保留。',
+      created: '2026-11-19 18:31',
+      creator: 'Theta dev自动化专用',
+      candidate: '先想清楚 greeting 指见面时的问候，再逐个看选项是不是打招呼的话，最后排除告别和感谢用语。',
     },
     {
-      id: '55676',
-      text: '若单项式 2xᵐy³ 的次数为 7，求 m 的值。',
+      id: '27318',
+      llm: '82445',
+      text: '1 + 1 = ?',
       type: '单选',
-      candidate: '次数由所有字母指数相加得到，先列 m+3=7，再检查 m 是否符合指数条件。',
+      created: '2026-11-19 18:31',
+      creator: 'Theta dev自动化专用',
+      candidate: '先看清是两个数合在一起，再用手指或小物件数一数，最后核对结果。',
+    },
+    {
+      id: '27316',
+      llm: '82443',
+      text: '如图,下列四个数中,比数轴上点A表示的数小的数是( )...',
+      type: '单选',
+      created: '2026-11-19 16:57',
+      creator: 'admin',
+      candidate: '先在数轴上找到点 A 的位置，再记住数轴上越靠左的数越小，最后逐个比较选项。',
+    },
+    {
+      id: '27307',
+      llm: '82434',
+      text: 'Choose the greeting.',
+      type: '单选',
+      created: '2026-11-19 14:56',
+      creator: 'Theta dev自动化专用',
+      candidate: '先想清楚 greeting 指见面时的问候，再逐个看选项是不是打招呼的话，最后排除告别和感谢用语。',
     },
   ];
+  const THUMB = '<span class="ex-thumb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="16" height="15" rx="2"/><path d="m3 15 4-4 4 4 3-3 2 2"/><circle cx="19" cy="19" r="3"/></svg></span>';
   const questionFor = (id) => questions.find((question) => question.id === id);
   const newRecord = (question) => ({ qid: question.id, hint: '', process: false, explanation: true });
 
-  let records = [newRecord(questions[0])];
+  let records = [newRecord(questions[0]), newRecord(questions[1])];
+  let queue = [];
+  let queueIndex = 0;
+  let picked = new Set();
   let draft = null;
   let candidate = null;
   let undoStack = [];
@@ -85,12 +116,69 @@
         </div></td>
         <td>${index + 1}</td>
         <td>${esc(record.qid)}</td>
+        <td>${esc(question.llm)}</td>
         <td>${esc(question.text)}</td>
+        <td>--</td>
         <td>${esc(question.type)}</td>
-        <td>${record.hint ? `<button class="text-button hint-view" type="button" data-view-hint="${esc(record.qid)}">查看</button>` : '<em class="missing-value">—</em>'}</td>
+        <td>${THUMB}</td>
       </tr>`;
     }).join('');
-    $('exEmpty').hidden = records.length > 0;
+    $('exTotal').textContent = records.length;
+  }
+
+  function renderPicker() {
+    const text = $('exSearchText').value.trim().toLowerCase();
+    const ids = $('exSearchId').value.split(',').map((value) => value.trim()).filter(Boolean);
+    const type = $('exSearchType').value;
+    const filtered = questions.filter((question) => (
+      (!text || question.text.toLowerCase().includes(text))
+      && (!ids.length || ids.includes(question.id))
+      && (type === '全部' || question.type === type)
+    ));
+    $('exPickRows').innerHTML = filtered.map((question) => {
+      const added = records.some((record) => record.qid === question.id);
+      return `
+      <tr data-pick="${esc(question.id)}" class="${added ? 'added' : picked.has(question.id) ? 'selected' : ''}">
+        <td class="radio-col"><input type="checkbox" ${added ? 'checked disabled' : picked.has(question.id) ? 'checked' : ''} aria-label="选择题目 ${esc(question.id)}"></td>
+        <td>${esc(question.id)}</td>
+        <td>${esc(question.text)}</td>
+        <td>${THUMB}</td>
+        <td>${esc(question.type)}</td>
+        <td>${esc(question.created)}</td>
+        <td>${esc(question.creator)}</td>
+      </tr>`;
+    }).join('');
+    $('exPickEmpty').hidden = filtered.length > 0;
+    $('exSelectedCount').textContent = picked.size;
+    $('exCheckAll').checked = picked.size > 0 && questions.every((question) => picked.has(question.id) || records.some((record) => record.qid === question.id));
+  }
+
+  function openPicker() {
+    picked = new Set();
+    $('exSearchText').value = '';
+    $('exSearchId').value = '';
+    $('exSearchType').value = '全部';
+    renderPicker();
+    setModal('exPickerMask', true);
+  }
+
+  function addPicked() {
+    if (!picked.size) {
+      notify('请先选择题目');
+      return;
+    }
+    const added = questions.filter((question) => picked.has(question.id));
+    added.forEach((question) => records.push(newRecord(question)));
+    saveRecords();
+    renderRows();
+    setModal('exPickerMask', false);
+    openQueue(added.map((question) => question.id));
+  }
+
+  function openQueue(ids) {
+    queue = ids;
+    queueIndex = 0;
+    openConfig(queue[0]);
   }
 
   function updateHintState() {
@@ -126,6 +214,7 @@
     document.querySelectorAll('[name=exExplanation]').forEach((input) => {
       input.checked = (input.value === 'yes') === draft.explanation;
     });
+    $('exStep').textContent = `${queueIndex + 1} / ${queue.length}`;
     updateHintState();
     setModal('exMask', true);
     $('exScroll').scrollTop = 0;
@@ -165,6 +254,11 @@
     if (index >= 0) records[index] = copy(draft);
     saveRecords();
     renderRows();
+    if (queueIndex < queue.length - 1) {
+      queueIndex += 1;
+      openConfig(queue[queueIndex]);
+      return;
+    }
     closeConfig();
     notify('题目配置已保存。');
   }
@@ -193,19 +287,32 @@
     updateHintState();
   }
 
-  function addQuestion() {
-    const next = questions.find((question) => !records.some((record) => record.qid === question.id));
-    if (!next) {
-      notify('示例题目已全部添加。');
+  function finish() {
+    const missing = records.find((record) => !record.hint.trim());
+    if (missing) {
+      openQueue([missing.qid]);
+      notify(`第 ${records.indexOf(missing) + 1} 题还没有思路点拨，请先补充。`);
       return;
     }
-    records.push(newRecord(next));
-    saveRecords();
-    renderRows();
-    openConfig(next.id);
+    notify('习题课已保存。');
   }
 
-  $('exAdd').onclick = addQuestion;
+  $('exAdd').onclick = openPicker;
+  $('exFinish').onclick = finish;
+  $('exAddSelected').onclick = addPicked;
+  $('exSearch').onclick = renderPicker;
+  $('exReset').onclick = () => {
+    $('exSearchText').value = '';
+    $('exSearchId').value = '';
+    $('exSearchType').value = '全部';
+    renderPicker();
+  };
+  $('exCheckAll').onchange = (event) => {
+    picked = new Set(event.target.checked
+      ? questions.filter((question) => !records.some((record) => record.qid === question.id)).map((question) => question.id)
+      : []);
+    renderPicker();
+  };
   $('exClose').onclick = closeConfig;
   $('exSave').onclick = saveConfig;
   $('exForm').onsubmit = (event) => {
@@ -246,14 +353,15 @@
     }
     const config = event.target.closest('[data-config]');
     if (config) {
-      openConfig(config.dataset.config);
+      openQueue([config.dataset.config]);
       return;
     }
-    const viewHint = event.target.closest('[data-view-hint]');
-    if (viewHint) {
-      $('hintViewText').textContent = records.find((record) => record.qid === viewHint.dataset.viewHint)?.hint || '';
-      setModal('hintViewMask', true);
-      $('hintViewClose').focus();
+    const pick = event.target.closest('[data-pick]');
+    if (pick && !pick.classList.contains('added')) {
+      const id = pick.dataset.pick;
+      if (picked.has(id)) picked.delete(id);
+      else picked.add(id);
+      renderPicker();
       return;
     }
     const remove = event.target.closest('[data-remove]');
@@ -269,8 +377,8 @@
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (!$('hintViewMask').hidden) setModal('hintViewMask', false);
-    else if (!$('exMask').hidden) closeConfig();
+    if (!$('exMask').hidden) closeConfig();
+    else if (!$('exPickerMask').hidden) setModal('exPickerMask', false);
   });
 
   renderRows();

@@ -53,14 +53,22 @@
   width: 330px;
 }
 
-.ex-no-col,
-.ex-type-col {
-  width: 80px;
+.ex-no-col {
+  width: 64px;
 }
 
 .ex-id-col,
-.ex-hint-col {
-  width: 100px;
+.ex-show-col,
+.ex-type-col {
+  width: 110px;
+}
+
+.ex-llm-col {
+  width: 130px;
+}
+
+.ex-img-col {
+  width: 130px;
 }
 
 .ex-drag {
@@ -119,4 +127,116 @@
 .ex-upload span {
   color: var(--sub);
   font-size: 12px;
+}
+
+.ex-tabbar {
+  gap: 6px;
+  overflow: hidden;
+}
+
+.tabbar .ex-tag {
+  flex: none;
+  color: var(--muted);
+  background: var(--fill);
+}
+
+.tabbar .ex-tag.active {
+  color: var(--brand);
+}
+
+.ex-tag i {
+  margin-left: 6px;
+  font-style: normal;
+}
+
+.ex-steps .step-line {
+  flex: 0 1 390px;
+}
+
+.ex-thumb {
+  width: 100%;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  color: #c9cdd4;
+  background: var(--fill);
+}
+
+.ex-thumb svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.ex-pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 16px;
+  color: var(--text);
+}
+
+.ex-pager i {
+  color: #c9cdd4;
+  font-style: normal;
+}
+
+.ex-pager b {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+  font-weight: 400;
+  background: var(--fill);
+  border-radius: 2px;
+}
+
+.ex-date {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  color: var(--sub);
+}
+
+.ex-date em {
+  font-style: normal;
+}
+
+.ex-date svg {
+  width: 15px;
+  height: 15px;
+  margin-left: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
+.ex-pick-table tbody tr.added {
+  cursor: default;
+  background: #f7f8fa;
+}
+
+.ex-pick-table td {
+  height: 56px;
+}
+
+.ex-pick-table .ex-thumb {
+  width: 96px;
+}
+
+.ex-pick-table th:nth-child(6) {
+  width: 170px;
+}
+
+.ex-pick-table th:nth-child(7) {
+  width: 190px;
+}
+
+.ex-pick-table th:nth-child(4) {
+  width: 130px;
 }

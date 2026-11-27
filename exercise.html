@@ -80,7 +80,7 @@
     <button class="sidebar-collapse" aria-label="收起导航" data-demo="收起导航">‹</button>
   </aside>
 
-  <div class="tabbar"><a href="index.html">视频课程</a><a class="active" href="exercise.html">习题课</a></div>
+  <div class="tabbar ex-tabbar"><span class="ex-tag">视频课程<i>×</i></span><span class="ex-tag"><i>×</i></span><span class="ex-tag">后台账号<i>×</i></span><span class="ex-tag">全部课程<i>×</i></span><span class="ex-tag">基础信息<i>×</i></span><span class="ex-tag">课程包管理<i>×</i></span><span class="ex-tag active">习题课<i>×</i></span><span class="ex-tag">课程列表<i>×</i></span><span class="ex-tag">课程大纲<i>×</i></span></div>
 
   <main class="workspace">
     <div class="breadcrumb">
@@ -99,10 +99,10 @@
     <section class="course-panel ex-panel">
       <h2 class="ex-title">创建习题课</h2>
 
-      <div class="steps" aria-label="习题课创建步骤">
+      <div class="steps ex-steps" aria-label="习题课创建步骤">
         <div class="step done"><span class="step-dot">✓</span><span>基础信息</span></div>
         <div class="step-line blue"></div>
-        <div class="step current"><span class="step-dot">2</span><span>题目配置</span></div>
+        <div class="step current"><span class="step-dot">2</span><span>添加题目</span></div>
       </div>
 
       <div class="ex-figure-row">
@@ -116,20 +116,52 @@
 
       <table class="ex-table">
         <thead>
-          <tr><th class="ex-drag-col"></th><th class="ex-op-col">操作</th><th class="ex-no-col">序号</th><th class="ex-id-col">题目ID</th><th>题目内容</th><th class="ex-type-col">题型</th><th class="ex-hint-col">思路点拨</th></tr>
+          <tr><th class="ex-drag-col"></th><th class="ex-op-col">操作</th><th class="ex-no-col">序号</th><th class="ex-id-col">题目ID</th><th class="ex-llm-col">LLM-题目ID</th><th>题目内容</th><th class="ex-show-col">显示配置</th><th class="ex-type-col">题目类型</th><th class="ex-img-col">配图</th></tr>
         </thead>
         <tbody id="exRows"></tbody>
       </table>
-      <div class="table-empty" id="exEmpty" hidden><span>暂无数据</span></div>
+      <div class="ex-pager"><span>共 <span id="exTotal">0</span> 条</span><i>‹</i><b>1</b><i>›</i></div>
     </section>
   </main>
 
   <footer class="page-footer">
     <button class="primary" id="exAdd">添加题目</button>
     <div class="spacer"></div>
-    <button class="default" data-demo="上一步">上一步</button>
-    <button class="primary" data-demo="保存">保存</button>
+    <button class="primary" data-demo="上一步">上一步</button>
+    <button class="primary" id="exFinish">完成</button>
   </footer>
+
+  <div class="modal-mask" id="exPickerMask" hidden>
+    <section class="picker-dialog" role="dialog" aria-modal="true" aria-labelledby="exPickerTitle">
+      <header class="dialog-header">
+        <h2 id="exPickerTitle">添加题目</h2>
+        <button class="dialog-close ex-close" data-close="exPickerMask" aria-label="关闭"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8.5 8.5 7 7m0-7-7 7"/></svg></button>
+      </header>
+      <div class="picker-body">
+        <div class="picker-filters">
+          <label class="filter-field"><span>题目内容</span><input class="field" id="exSearchText" placeholder="请输入题目内容"></label>
+          <label class="filter-field"><span>机构名称</span><select class="field"><option>高途智学</option></select></label>
+          <button class="primary filter-action" type="button" id="exSearch"><svg><use href="#i-search"/></svg>查询</button>
+          <label class="filter-field"><span>题目ID</span><input class="field" id="exSearchId" placeholder="多个id请用英文逗号隔开"></label>
+          <label class="filter-field"><span>题目类型</span><select class="field" id="exSearchType"><option>全部</option><option>单选</option><option>多选</option></select></label>
+          <button class="default filter-action" type="button" id="exReset"><svg><use href="#i-rewind"/></svg>重置</button>
+          <label class="filter-field"><span>创建时间</span><div class="field ex-date"><em>开始日期</em><em>-</em><em>结束日期</em><svg><use href="#i-calendar"/></svg></div></label>
+        </div>
+        <div class="picker-actions">
+          <button class="primary" type="button" id="exAddSelected"><svg><use href="#i-plus"/></svg><span>添加选中的<span id="exSelectedCount">0</span>个题目</span></button>
+          <button class="primary" type="button" data-demo="录入新题"><svg><use href="#i-plus"/></svg>录入新题</button>
+          <button class="primary" type="button" data-demo="录入新富文本题目"><svg><use href="#i-plus"/></svg>录入新富文本题目</button>
+        </div>
+        <div class="table-wrap">
+          <table class="question-table ex-pick-table">
+            <thead><tr><th class="radio-col"><input type="checkbox" id="exCheckAll" aria-label="全选"></th><th>题目ID</th><th>题目内容</th><th>原始题干</th><th>题目类型</th><th>创建时间</th><th>创建人</th></tr></thead>
+            <tbody id="exPickRows"></tbody>
+          </table>
+          <div class="table-empty" id="exPickEmpty" hidden><span>暂无数据</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
 
   <div class="modal-mask" id="exMask" hidden>
     <section class="editor-drawer ex-drawer" role="dialog" aria-modal="true" aria-labelledby="exDrawerTitle">
@@ -205,22 +237,9 @@
         </form>
       </div>
       <footer class="editor-footer">
-        <span>1 / 1</span>
+        <span id="exStep">1 / 1</span>
         <div class="spacer"></div>
         <button class="primary" type="button" id="exSave">保存</button>
-      </footer>
-    </section>
-  </div>
-
-  <div class="modal-mask" id="hintViewMask" hidden>
-    <section class="confirm-dialog hint-view-dialog" role="dialog" aria-modal="true" aria-labelledby="hintViewTitle">
-      <header class="hint-view-head">
-        <h3 id="hintViewTitle">思路点拨</h3>
-        <button class="dialog-close" data-close="hintViewMask" aria-label="关闭"><svg><use href="#i-close"/></svg></button>
-      </header>
-      <p class="hint-view-text" id="hintViewText"></p>
-      <footer>
-        <button class="primary" data-close="hintViewMask" id="hintViewClose">关闭</button>
       </footer>
     </section>
   </div>
