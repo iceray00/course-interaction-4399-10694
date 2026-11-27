@@ -539,6 +539,95 @@
   let vhCandidate = null;
   let vhGenerateTimer = null;
   let vhUndoStack = [];
+  let vhOptions = ['', ''];
+  let vhAnswer = null;
+  const VH_MIN_OPTIONS = 2;
+  const VH_MAX_OPTIONS = 6;
+  const VH_CANDIDATE = '先读清题目问的是什么，再逐个选项对照条件判断，最后回到题干核对。';
+  const optionLetter = (index) => String.fromCharCode(65 + index);
+
+  const VH_TOOLBAR = (() => {
+    const icon = (path) => `<i><svg viewBox="0 0 24 24"><path d="${path}"/></svg></i>`;
+    const text = (label, cls = '') => `<i class="t ${cls}">${label}</i>`;
+    const pick = (label, width) => `<i class="pick" style="width:${width}px">${label}</i>`;
+    const gap = '<em></em>';
+    return [
+      pick('正文', 80), pick('默认字号', 82), pick('1', 36), gap,
+      text('B', 'b'), text('I', 'it'), text('U', 'u'), text('S', 's'), text('﹏'), text('•••'), gap,
+      icon('M9 6h12M9 12h12M9 18h12M4 5v3M3.5 11H5l-1.5 2H5M3.5 16H5v3H3.5'),
+      icon('M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01'),
+      icon('M4 5h13v15H4zM8 11l3 3 9-9'), gap,
+      text('❝'), icon('M5 4h10l4 4v12H5zM12 17v-7m-3 3 3-3 3 3'), icon('M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5'), text('√x'), gap,
+      text('x<sub>2</sub>'), text('x<sup>2</sup>'), gap,
+      icon('M3 5h18M11 10h10M11 14h10M3 19h18M7 9l-4 3 4 3'), icon('M3 5h18M11 10h10M11 14h10M3 19h18M3 9l4 3-4 3'), gap,
+      icon('M4 4v16M8 8h8M8 14h12'), icon('M12 4v16M7 8h10M5 14h14'), icon('M5 9h14M5 15h14'), icon('M20 4v16M8 8h8M4 14h12'), gap,
+      text('A', 'u drop'), `<i class="drop"><svg viewBox="0 0 24 24"><path d="M4 21h16M7 16l9-11 3 3-9 11H7z"/></svg></i>`, gap,
+      icon('M3 4h18v16H3zM3 10h18M3 15h18M9 4v16M15 4v16'), gap,
+      icon('M4 15l9-10 7 6-8 9H8zM9 20h11'), icon('M5 4h11v5H5zM16 6h3v6h-8v8'),
+      icon('M9 7l-5 4 5 4M4 11h10a5 5 0 0 1 0 10h-3'), icon('M15 7l5 4-5 4M20 11H10a5 5 0 0 0 0 10h3'),
+      icon('M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5'),
+    ].join('');
+  })();
+
+  function renderVHPreview() {
+    const mode = document.querySelector('[name=vhOptionContent]:checked')?.value || 'title';
+    const style = document.querySelector('[name=vhOptionStyle]:checked')?.value || 'multi';
+    const columns = style === 'multi' ? vhOptions.length : Number(style);
+    $('vhPreviewType').textContent = $('vhQuestionType').value;
+    $('vhPreviewOptions').style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
+    $('vhPreviewOptions').innerHTML = vhOptions.map((value, index) => {
+      const content = value.trim();
+      const label = mode === 'title' || !content ? optionLetter(index) : mode === 'both' ? `${optionLetter(index)}　${content}` : content;
+      return `<span>${esc(label)}</span>`;
+    }).join('');
+  }
+
+  function renderVHAnswer() {
+    $('vhAnswerRow').hidden = !$('vhHasAnswer').checked;
+    $('vhAnswerChoices').innerHTML = vhOptions.map((_, index) => `
+      <label><input type="radio" name="vhAnswer" value="${index}" ${vhAnswer === index ? 'checked' : ''}>${optionLetter(index)}</label>
+    `).join('');
+  }
+
+  function renderVHOptions() {
+    const canAdd = vhOptions.length < VH_MAX_OPTIONS;
+    const canDelete = vhOptions.length > VH_MIN_OPTIONS;
+    $('vhOptions').innerHTML = vhOptions.map((value, index) => `
+      <div class="vq-option">
+        <div class="vq-option-head">
+          <span class="required">选项 ${optionLetter(index)}</span>
+          <div class="vq-option-actions">
+            <button type="button" data-demo="拖动排序" aria-label="拖动排序"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button>
+            <button type="button" data-vh-add="${index}" aria-label="在后面添加选项" ${canAdd ? '' : 'disabled'}><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></button>
+            <button type="button" class="del" data-vh-del="${index}" aria-label="删除选项 ${optionLetter(index)}" ${canDelete ? '' : 'disabled'}><svg><use href="#i-trash"/></svg></button>
+          </div>
+        </div>
+        <div class="vq-rich">
+          <div class="vq-toolbar" aria-hidden="true">${VH_TOOLBAR}</div>
+          <textarea data-vh-option="${index}" placeholder="请输入选项 ${optionLetter(index)} 的内容">${esc(value)}</textarea>
+        </div>
+      </div>
+    `).join('');
+    renderVHAnswer();
+    renderVHPreview();
+  }
+
+  // 思路点拨依赖题目、选项和正确选项，没填完时返回要提示的那一句
+  function vhHintBlocker() {
+    if (!$('vhQuestionText').value.trim()) return '请先填写题目';
+    if (vhOptions.some((value) => !value.trim())) return '请先填完选项内容';
+    if ($('vhHasAnswer').checked && vhAnswer === null) return '请先选择正确选项';
+    return '';
+  }
+
+  function setVHHintStatus(message, warn = false) {
+    $('vhHintStatus').textContent = message;
+    $('vhHintStatus').classList.toggle('warn', warn);
+  }
+
+  function clearVHHintWarning() {
+    if ($('vhHintStatus').classList.contains('warn')) setVHHintStatus('');
+  }
 
   function setVHHint(value) {
     $('vhHint').value = value;
@@ -554,22 +643,27 @@
     $('vhGenerateHint').disabled = false;
     $('vhHintCandidate').hidden = true;
     $('vhCandidateText').textContent = '';
-    $('vhHintStatus').textContent = '';
+    setVHHintStatus('');
   }
 
   function generateVHCandidate() {
-    $('vhHintStatus').textContent = '正在生成…';
+    const blocker = vhHintBlocker();
+    if (blocker) {
+      setVHHintStatus(blocker, true);
+      return;
+    }
+    setVHHintStatus('正在生成…');
     $('vhGenerateHint').disabled = true;
     clearTimeout(vhGenerateTimer);
     vhGenerateTimer = setTimeout(() => {
       $('vhGenerateHint').disabled = false;
       if ($('vhMask').hidden) return;
-      vhCandidate = { text: questions[2].alternate };
+      vhCandidate = { text: VH_CANDIDATE };
       $('vhCandidateText').textContent = vhCandidate.text;
       $('vhHintCandidate').hidden = false;
       $('vhHintError').textContent = '';
       $('vhHint').classList.remove('invalid');
-      $('vhHintStatus').textContent = '';
+      setVHHintStatus('');
     }, 900);
   }
 
@@ -581,7 +675,7 @@
     $('vhHintCandidate').hidden = true;
     $('vhHintError').textContent = '';
     $('vhHint').classList.remove('invalid');
-    $('vhHintStatus').textContent = '';
+    setVHHintStatus('');
     $('vhHint').focus();
   }
 
@@ -602,6 +696,11 @@
     $('vhHintCount').textContent = '0/80 字';
     $('vhHintError').textContent = '';
     resetVHCandidate();
+    vhOptions = ['', ''];
+    vhAnswer = null;
+    $('vhQuestionText').value = '';
+    $('vhHasAnswer').checked = true;
+    renderVHOptions();
     $('vhHintBlock').hidden = false;
     $('vhHintRequiredDot').hidden = true;
     $('vhSummaryWrongbook').textContent = '未开启';
@@ -652,6 +751,7 @@
       return;
     }
     const question = questions[2];
+    const enteredText = $('vhQuestionText').value.trim();
     const time = clockToSeconds($('vhTime').value) || currentTime;
     records.push({
       uid: `card-${Date.now()}`,
@@ -660,7 +760,7 @@
       aiPractice: false,
       time,
       qid: question.id,
-      text: question.text,
+      text: enteredText || question.text,
       typeName: '单项式判断',
       hint: vhDraft.hint,
       wrongbook: vhDraft.wrongbook,
@@ -676,7 +776,8 @@
   }
 
   async function requestCloseVH() {
-    const hasChanges = $('vhWrongBook').checked || $('vhHint').value.trim() || vhCandidate || vhStep > 1;
+    const hasChanges = $('vhWrongBook').checked || $('vhHint').value.trim() || vhCandidate || vhStep > 1
+      || $('vhQuestionText').value.trim() || vhOptions.some((value) => value.trim());
     if (hasChanges && !await askConfirm('放弃本次虚拟人交互？', '尚未保存的配置不会保留。', '放弃', '继续编辑')) return;
     resetVHCandidate();
     setModal('vhMask', false);
@@ -926,10 +1027,47 @@
       $('vhHint').classList.remove('invalid');
     };
     $('vhGenerateHint').onclick = generateVHCandidate;
+    document.querySelectorAll('[data-toolbar]').forEach((bar) => { bar.innerHTML = VH_TOOLBAR; });
+    $('vhQuestionText').oninput = clearVHHintWarning;
+    $('vhQuestionType').onchange = renderVHPreview;
+    $('vhHasAnswer').onchange = () => {
+      renderVHAnswer();
+      clearVHHintWarning();
+    };
+    document.querySelectorAll('[name=vhOptionContent], [name=vhOptionStyle]').forEach((input) => {
+      input.onchange = renderVHPreview;
+    });
+    $('vhOptions').oninput = (event) => {
+      const field = event.target.closest('[data-vh-option]');
+      if (!field) return;
+      vhOptions[Number(field.dataset.vhOption)] = field.value;
+      renderVHPreview();
+      clearVHHintWarning();
+    };
+    $('vhOptions').onclick = (event) => {
+      const add = event.target.closest('[data-vh-add]');
+      const del = event.target.closest('[data-vh-del]');
+      if (add && vhOptions.length < VH_MAX_OPTIONS) {
+        const index = Number(add.dataset.vhAdd);
+        vhOptions.splice(index + 1, 0, '');
+        if (vhAnswer !== null && vhAnswer > index) vhAnswer += 1;
+        renderVHOptions();
+      } else if (del && vhOptions.length > VH_MIN_OPTIONS) {
+        const index = Number(del.dataset.vhDel);
+        vhOptions.splice(index, 1);
+        if (vhAnswer === index) vhAnswer = null;
+        else if (vhAnswer !== null && vhAnswer > index) vhAnswer -= 1;
+        renderVHOptions();
+      }
+    };
+    $('vhAnswerChoices').onchange = (event) => {
+      vhAnswer = Number(event.target.value);
+      clearVHHintWarning();
+    };
     $('vhClearHint').onclick = () => {
       vhUndoStack.push($('vhHint').value);
       setVHHint('');
-      $('vhHintStatus').textContent = '';
+      setVHHintStatus('');
     };
     $('vhUndoHint').onclick = () => {
       if (!vhUndoStack.length) return;
@@ -939,7 +1077,7 @@
     $('vhDiscardHint').onclick = () => {
       vhCandidate = null;
       $('vhHintCandidate').hidden = true;
-      $('vhHintStatus').textContent = '';
+      setVHHintStatus('');
     };
     $('vhNext').onclick = nextVHStep;
     $('vhCancel').onclick = requestCloseVH;

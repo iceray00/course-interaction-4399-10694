@@ -388,67 +388,112 @@
         </section>
 
         <section class="vh-pane" data-pane="2" hidden>
-          <div class="vh-config-card">
-            <h3>题目配置</h3>
-            <div class="vh-config-grid">
+          <div class="vq">
+            <h3 class="vq-divider">题目配置</h3>
+            <div class="vq-grid">
               <fieldset>
                 <legend class="required">创建类型</legend>
-                <label class="radio-line"><input type="radio" name="vhCreateType" checked>单独创建</label>
-                <label class="radio-line"><input type="radio" name="vhCreateType">引用已有题目</label>
+                <div class="vq-radios">
+                  <label><input type="radio" name="vhCreateType" checked>单独创建</label>
+                  <label><input type="radio" name="vhCreateType">引用已有题目</label>
+                </div>
               </fieldset>
-              <label class="config-field"><span class="required">题目类型</span><select class="field"><option>单选题</option><option>多选题</option><option>填空题</option></select></label>
+              <label class="config-field"><span class="required">题目类型</span><select class="field" id="vhQuestionType"><option>单选题</option><option>多选题</option><option>填空题</option></select></label>
+              <span></span>
               <fieldset>
                 <legend class="required">有正确选项</legend>
-                <label class="switch"><input type="checkbox" checked><span></span></label>
+                <label class="switch"><input type="checkbox" id="vhHasAnswer" checked><span></span></label>
               </fieldset>
               <fieldset>
                 <legend class="required">加入课堂正确率统计</legend>
                 <label class="switch"><input type="checkbox" checked><span></span></label>
               </fieldset>
-              <fieldset class="mistake-config">
+              <fieldset class="vq-mistake">
                 <legend class="required">答错后自动加入错题本</legend>
                 <label class="switch"><input type="checkbox" id="vhWrongBook"><span></span></label>
                 <small>单独创建的交互加入错题本后无答疑入口</small>
               </fieldset>
             </div>
-            <div class="vh-hint-block" id="vhHintBlock">
-              <div class="vh-hint-copy">
-                <span class="hint-required-dot" id="vhHintRequiredDot" hidden aria-label="错题本开启后必填">*</span><b>思路点拨</b>
+
+            <div class="vq-display">
+              <div class="vq-display-form">
+                <fieldset>
+                  <legend class="required">展示题干</legend>
+                  <label class="switch"><input type="checkbox"><span></span></label>
+                </fieldset>
+                <fieldset>
+                  <legend class="required">选项内容</legend>
+                  <div class="vq-radios">
+                    <label><input type="radio" name="vhOptionContent" value="both">标题+内容</label>
+                    <label><input type="radio" name="vhOptionContent" value="title" checked>仅标题</label>
+                    <label><input type="radio" name="vhOptionContent" value="content">仅内容</label>
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend class="required">选项样式</legend>
+                  <div class="vq-radios">
+                    <label><input type="radio" name="vhOptionStyle" value="1">单列</label>
+                    <label><input type="radio" name="vhOptionStyle" value="2">双列</label>
+                    <label><input type="radio" name="vhOptionStyle" value="multi" checked>多列</label>
+                  </div>
+                </fieldset>
               </div>
-              <div class="vh-hint-main">
-                <div class="hint-editor">
-                  <textarea id="vhHint" maxlength="80" placeholder="提示从哪里入手、怎么判断和如何核对，可手动填写或修改 AI 结果。"></textarea>
-                  <div class="hint-editor-foot vh-hint-foot">
-                    <span class="char-count" id="vhHintCount">0/80 字</span>
-                  </div>
+              <div class="vq-screen">
+                <img src="lesson-poster-new.png" alt="题目预览画面">
+                <div class="vq-answer-bar">
+                  <span class="vq-type-tag"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><b id="vhPreviewType">单选题</b></span>
+                  <div class="vq-answer-options" id="vhPreviewOptions"></div>
                 </div>
-                <div class="hint-tools">
-                  <button class="primary ai-button" type="button" id="vhGenerateHint"><svg><use href="#i-spark"/></svg>AI 生成</button>
-                  <button class="text-button" type="button" id="vhClearHint">清空</button>
-                  <button class="text-button" type="button" id="vhUndoHint" hidden>撤销</button>
-                  <span class="inline-status" id="vhHintStatus"></span>
-                </div>
-                <div class="hint-candidate" id="vhHintCandidate" hidden>
-                  <div class="candidate-head"><span>候选点拨</span></div>
-                  <p id="vhCandidateText"></p>
-                  <div class="candidate-actions">
-                    <button class="primary" type="button" id="vhAdoptHint">采用</button>
-                    <button class="default" type="button" id="vhDiscardHint">暂不采用</button>
-                  </div>
-                </div>
-                <div class="error-text" id="vhHintError"></div>
               </div>
             </div>
-          </div>
-          <div class="vh-preview">
-            <div class="vh-preview-screen">
-              <img src="lesson-poster-new.png" alt="题目预览画面">
-              <div class="vh-question-popup">
-                <span class="question-type-pill">单选题</span>
-                <p>下列各式中，属于单项式的是（ ）</p>
-                <div class="popup-options"><span>A. x+1</span><span>B. 2a²b</span><span>C. 1/x</span><span>D. a-b</span></div>
+
+            <section class="vq-card">
+              <header class="vq-card-head"><svg viewBox="0 0 24 24"><path d="M5 3h14v13l-5 5H5zM9 8h6M9 12h6M14 21v-5h5"/></svg>题目内容</header>
+              <div class="vq-card-body">
+                <div class="vq-label"><span class="required">题目</span><button class="text-button" type="button" data-demo="图片 OCR">输入图片进行OCR</button></div>
+                <div class="vq-rich">
+                  <div class="vq-toolbar" data-toolbar aria-hidden="true"></div>
+                  <textarea id="vhQuestionText" placeholder="请输入题目内容"></textarea>
+                </div>
+
+                <h3 class="vq-divider">编辑选项</h3>
+                <div id="vhOptions"></div>
+
+                <fieldset class="vq-answer-row" id="vhAnswerRow">
+                  <legend class="required">正确选项</legend>
+                  <div class="vq-radios" id="vhAnswerChoices"></div>
+                </fieldset>
+
+                <div class="vh-hint-block" id="vhHintBlock">
+                  <div class="vh-hint-copy">
+                    <span class="hint-required-dot" id="vhHintRequiredDot" hidden aria-label="错题本开启后必填">*</span><b>思路点拨</b>
+                  </div>
+                  <div class="vh-hint-main">
+                    <div class="hint-editor">
+                      <textarea id="vhHint" maxlength="80" placeholder="提示从哪里入手、怎么判断和如何核对，可手动填写或修改 AI 结果。"></textarea>
+                      <div class="hint-editor-foot vh-hint-foot">
+                        <span class="char-count" id="vhHintCount">0/80 字</span>
+                      </div>
+                    </div>
+                    <div class="hint-tools">
+                      <button class="primary ai-button" type="button" id="vhGenerateHint"><svg><use href="#i-spark"/></svg>AI 生成</button>
+                      <button class="text-button" type="button" id="vhClearHint">清空</button>
+                      <button class="text-button" type="button" id="vhUndoHint" hidden>撤销</button>
+                      <span class="inline-status" id="vhHintStatus"></span>
+                    </div>
+                    <div class="hint-candidate" id="vhHintCandidate" hidden>
+                      <div class="candidate-head"><span>候选点拨</span></div>
+                      <p id="vhCandidateText"></p>
+                      <div class="candidate-actions">
+                        <button class="primary" type="button" id="vhAdoptHint">采用</button>
+                        <button class="default" type="button" id="vhDiscardHint">暂不采用</button>
+                      </div>
+                    </div>
+                    <div class="error-text" id="vhHintError"></div>
+                  </div>
+                </div>
               </div>
-            </div>
+            </section>
           </div>
         </section>
 

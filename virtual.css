@@ -1855,6 +1855,416 @@
   line-height: 1.8;
 }
 
+.vq {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.vq fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.vq legend,
+.vq .config-field > span,
+.vq-label > span {
+  margin-bottom: 10px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.vq-divider {
+  position: relative;
+  margin: 10px 0 24px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.vq-divider::before,
+.vq-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: calc(50% - 44px);
+  height: 1px;
+  background: var(--line);
+}
+
+.vq-divider::before {
+  left: 0;
+}
+
+.vq-divider::after {
+  right: 0;
+}
+
+.vq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 24px;
+  align-items: start;
+}
+
+.vq-radios {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 6px 24px;
+  flex-wrap: wrap;
+}
+
+.vq-radios label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.vq-mistake small {
+  display: block;
+  margin-top: 9px;
+  color: var(--sub);
+  font-size: 11px;
+}
+
+.vq-display {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 46%);
+  gap: 24px;
+  align-items: start;
+  margin-top: 26px;
+}
+
+.vq-display-form {
+  display: grid;
+  gap: 22px;
+}
+
+.vq-screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+  border: 2px solid #52a2ff;
+}
+
+.vq-screen > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.vq-answer-bar {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  left: 4px;
+  padding: 18px 12px 12px;
+  background: rgb(236 240 255 / 94%);
+  border: 1px dashed #a9bcff;
+  border-radius: 14px;
+}
+
+.vq-type-tag {
+  position: absolute;
+  top: -11px;
+  left: 14px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px 0 5px;
+  font-size: 11px;
+  background: #fff;
+  border-radius: 11px;
+}
+
+.vq-type-tag svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 2;
+}
+
+.vq-type-tag b {
+  font-weight: 500;
+}
+
+.vq-answer-options {
+  display: grid;
+  gap: 8px;
+}
+
+.vq-answer-options span {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: rgb(255 255 255 / 55%);
+  border-radius: 6px;
+}
+
+.vq-card {
+  margin-top: 28px;
+  border: 1px solid var(--line);
+}
+
+.vq-card-head {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+
+.vq-card-head svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.vq-card-body {
+  padding: 16px 16px 20px;
+}
+
+.vq-label {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.vq-label .text-button {
+  font-size: 12px;
+}
+
+.vq-rich {
+  border: 1px solid var(--line);
+}
+
+.vq-toolbar {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 2px 6px;
+  flex-wrap: wrap;
+  padding: 4px 14px;
+  color: var(--text);
+  user-select: none;
+}
+
+.vq-toolbar i {
+  position: relative;
+  min-width: 20px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-style: normal;
+}
+
+.vq-toolbar svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vq-toolbar em {
+  width: 5px;
+}
+
+.vq-toolbar sub,
+.vq-toolbar sup {
+  font-size: 9px;
+  line-height: 1;
+}
+
+.vq-toolbar sub {
+  vertical-align: sub;
+}
+
+.vq-toolbar sup {
+  vertical-align: super;
+}
+
+.vq-toolbar .pick {
+  justify-content: flex-start;
+  font-size: 12px;
+}
+
+.vq-toolbar .pick::after,
+.vq-toolbar .drop::after {
+  content: "";
+  border: 3px solid transparent;
+  border-top-color: currentColor;
+  border-bottom: 0;
+}
+
+.vq-toolbar .pick::after {
+  margin-left: auto;
+}
+
+.vq-toolbar .drop {
+  gap: 4px;
+  min-width: 30px;
+}
+
+.vq-toolbar .b {
+  font-weight: 700;
+}
+
+.vq-toolbar .it {
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+.vq-toolbar .u {
+  text-decoration: underline;
+}
+
+.vq-toolbar .s {
+  text-decoration: line-through;
+}
+
+.vq-rich textarea {
+  width: 100%;
+  min-height: 62px;
+  display: block;
+  padding: 12px 14px;
+  resize: vertical;
+  outline: 0;
+  color: var(--text);
+  line-height: 1.7;
+  background: #e8f0fe;
+  border: 0;
+}
+
+.vq-rich textarea::placeholder {
+  color: var(--sub);
+}
+
+.vq-rich textarea:focus {
+  background: #f2f6ff;
+}
+
+.vq-card .vq-divider {
+  margin: 28px 0 14px;
+}
+
+.vq-option {
+  margin-bottom: 12px;
+  border: 1px solid var(--line);
+}
+
+.vq-option-head {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.vq-option-actions {
+  display: flex;
+  gap: 14px;
+}
+
+.vq-option-actions button {
+  width: 20px;
+  height: 20px;
+  padding: 1px;
+  color: var(--brand);
+  background: transparent;
+}
+
+.vq-option-actions button.del {
+  color: var(--danger);
+}
+
+.vq-option-actions button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.vq-option-actions svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.vq-option > .vq-rich {
+  margin: 12px 16px 16px;
+}
+
+.vq-answer-row {
+  margin-top: 18px !important;
+}
+
+.vq-card .vh-hint-block {
+  display: block;
+  max-width: none;
+  margin: 18px 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+
+.vq-card .vh-hint-copy {
+  display: block;
+  margin-bottom: 10px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.vq-card .vh-hint-copy b {
+  font-weight: 400;
+}
+
+.vq-card .vh-hint-block .hint-candidate {
+  background: #f7faff;
+}
+
+.inline-status.warn {
+  color: var(--warning);
+}
+
+@media (max-width: 900px) {
+  .vq-grid,
+  .vq-display {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 1366px) {
   .studio {
     grid-template-columns: minmax(0, 1.85fr) minmax(360px, 1fr);
