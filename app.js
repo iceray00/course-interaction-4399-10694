@@ -365,7 +365,7 @@
         wrongbook: true,
         explanation: false,
         process: false,
-        practice: false,
+        practice: true,
       };
     }
     baseline = JSON.stringify(draft);
@@ -398,6 +398,7 @@
       input.checked = input.value === 'yes' ? draft.explanation : input.value === 'no' ? !draft.explanation : false;
     });
     $('practiceSwitch').checked = draft.practice;
+    $('practiceExtra').hidden = !draft.practice;
     $('timeError').textContent = '';
     $('nameError').textContent = '';
     $('hintError').textContent = '';
@@ -614,7 +615,7 @@
 
   // 思路点拨依赖题目、选项和正确选项，没填完时返回要提示的那一句
   function vhHintBlocker() {
-    if (!$('vhQuestionText').value.trim()) return '请先填写题目';
+    if (!$('vhQuestionText').value.trim()) return '请先填写题目内容';
     if (vhOptions.some((value) => !value.trim())) return '请先填完选项内容';
     if ($('vhHasAnswer').checked && vhAnswer === null) return '请先选择正确选项';
     return '';
@@ -1005,9 +1006,10 @@
       $('hintCandidate').hidden = true;
       $('hintStatus').textContent = '';
     };
-    $('viewFullQuestion').onclick = openFullQuestion;
     $('saveQuestion').onclick = saveEditor;
-    $('cancelEditor').onclick = requestCloseEditor;
+    $('practiceSwitch').onchange = (event) => {
+      $('practiceExtra').hidden = !event.target.checked;
+    };
     $('closeEditor').onclick = requestCloseEditor;
     $('interactionForm').onsubmit = (event) => {
       event.preventDefault();
@@ -1019,7 +1021,6 @@
       $('vhHintRequiredDot').hidden = !event.target.checked;
       $('vhHintError').textContent = '';
       $('vhHint').classList.remove('invalid');
-      $('vhHint').focus();
     };
     $('vhHint').oninput = () => {
       $('vhHintCount').textContent = `${countChars($('vhHint').value)}/80 字`;

@@ -224,7 +224,6 @@
             <label class="required">题目显示</label>
             <div class="row-content">
               <div class="question-preview" id="questionPreview">请选择题目</div>
-              <button class="link-button" type="button" id="viewFullQuestion">查看完整题干</button>
             </div>
           </div>
 
@@ -243,7 +242,7 @@
           <div class="form-row">
             <label class="required">题型名称</label>
             <div class="row-content">
-              <input class="field" id="typeName" value="单项式判断" maxlength="50">
+              <input class="field" id="typeName" value="单项式判断" maxlength="50" placeholder="请输入题型名称">
               <div class="error-text" id="nameError"></div>
             </div>
           </div>
@@ -286,17 +285,11 @@
           <div class="form-row">
             <label>衔接语-语音版</label>
             <div class="row-content">
-              <input class="field" id="bridgeText" value="先观察单项式中的数字因数和字母指数，再判断它的系数与次数。" maxlength="500">
+              <input class="field" id="bridgeText" placeholder="请输入衔接语" maxlength="500">
               <div class="audio-tools">
-                <button class="primary" type="button" data-demo="生成语音">生成语音</button>
+                <button class="outline-button" type="button" data-demo="生成语音">生成语音</button>
+                <select class="field voice-model" aria-label="语音模型"><option>Qwen 3.1</option></select>
                 <label class="check-line"><input type="checkbox" checked>需要润色文案</label>
-                <div class="audio-player">
-                  <button class="icon-button" type="button" aria-label="播放衔接语音" data-demo="播放语音"><svg><use href="#i-play"/></svg></button>
-                  <span>00:00/00:03</span>
-                  <i></i>
-                  <button class="text-button" type="button" data-demo="音频倍速">音频倍速</button>
-                  <button class="text-button danger" type="button" data-demo="删除语音">删除</button>
-                </div>
               </div>
             </div>
           </div>
@@ -305,10 +298,10 @@
             <label class="required">讲解入口</label>
             <div class="row-content">
               <div class="radio-row">
-                <label class="muted-choice"><input type="radio" name="explanation" value="yes">展示</label>
+                <label><input type="radio" name="explanation" value="yes">展示</label>
                 <label><input type="radio" name="explanation" value="no" checked>不展示</label>
               </div>
-              <div class="notice warning-notice"><svg><use href="#i-info"/></svg><span>如果讲解没有在 LLM 平台缓存，则也不会展示讲解入口</span></div>
+              <div class="notice warning-notice"><svg><use href="#i-info"/></svg><span>如果讲解没有在LLM平台缓存,则也不会展示讲解入口</span></div>
             </div>
           </div>
 
@@ -316,26 +309,55 @@
             <label class="required">需要加练</label>
             <div class="row-content">
               <label class="switch"><input type="checkbox" id="practiceSwitch"><span></span></label>
-              <small>题目答错才会加练，且只加练 1 轮</small>
             </div>
           </div>
 
-          <div class="form-row">
-            <label>错题本</label>
-            <div class="row-content">
-              <div class="mistake-book-note">
-                <span class="status-dot"></span>
-                <b>默认加入错题本</b>
-                <span>当前题目会进入学生错题本</span>
+          <div id="practiceExtra">
+            <div class="form-row">
+              <label class="required">加练轮次</label>
+              <div class="row-content">
+                <div class="radio-row">
+                  <label><input type="radio" name="practiceRounds" value="1" checked>1轮</label>
+                  <label><input type="radio" name="practiceRounds" value="2">2轮</label>
+                </div>
+                <small>题目答错才会加练，且只加练1轮</small>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="required">第一轮加练题目ID</label>
+              <div class="row-content">
+                <div class="input-with-action">
+                  <input class="field" placeholder="选择题目自动带入加练题目ID" readonly>
+                  <button class="primary" type="button" data-demo="选择加练题目">选择题目</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="required">讲解入口</label>
+              <div class="row-content">
+                <div class="radio-row">
+                  <label class="muted-choice"><input type="radio" name="practiceExplanation" value="yes" disabled>展示</label>
+                  <label><input type="radio" name="practiceExplanation" value="no" checked>不展示</label>
+                </div>
+                <div class="notice warning-notice"><svg><use href="#i-info"/></svg><span>如果讲解没有在LLM平台缓存,则也不会展示讲解入口</span></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="required">是否需要作答过程</label>
+              <div class="row-content radio-row">
+                <label><input type="radio" name="practiceProcess" value="no" checked>不需要上传作答过程</label>
+                <label><input type="radio" name="practiceProcess" value="yes">需要上传作答过程</label>
               </div>
             </div>
           </div>
         </form>
       </div>
       <footer class="editor-footer">
-        <span>1/1</span>
+        <span>1 / 1</span>
         <div class="spacer"></div>
-        <button class="default" type="button" id="cancelEditor">取消</button>
         <button class="primary" type="button" id="saveQuestion">保存</button>
       </footer>
     </section>

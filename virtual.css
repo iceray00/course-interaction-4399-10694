@@ -2383,3 +2383,36 @@
     transition-duration: .01ms !important;
   }
 }
+
+.editor-drawer .question-preview {
+  overflow: hidden;
+  color: var(--sub);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.editor-drawer #questionId {
+  color: var(--sub);
+}
+
+.outline-button {
+  height: 32px;
+  padding: 0 16px;
+  color: var(--brand);
+  background: #fff;
+  border: 1px solid var(--brand);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.voice-model {
+  width: 180px;
+}
+
+.editor-footer {
+  padding: 0 20px;
+}
+
+.editor-footer > span {
+  margin-left: 0;
+}
